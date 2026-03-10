@@ -1,6 +1,7 @@
 from collections import deque
 import numpy as np
 
+
 class TemporalAnalyzer:
 
     def __init__(self, buffer_size=20):

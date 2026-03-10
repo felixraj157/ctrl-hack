@@ -1,16 +1,20 @@
-def compute_authenticity(face, blink, motion, ai):
+def compute_authenticity(face, blink, motion, face_count):
 
     score = (
-        0.25 * face +
-        0.25 * blink +
-        0.20 * motion +
-        0.30 * ai
+        0.40 * face +
+        0.30 * blink +
+        0.30 * motion
     )
 
-    if score > 0.75:
+    if face_count > 1:
+        return score, "Multiple Faces Detected"
+
+    if score > 0.80:
         status = "Verified"
-    elif score > 0.5:
+
+    elif score > 0.55:
         status = "Suspicious"
+
     else:
         status = "Deepfake"
 
