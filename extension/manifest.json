@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Deepfake Identity Shield",
+  "version": "1.0",
+  "permissions": ["activeTab"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.zoom.us/*","*://*.meet.google.com/*"],
+      "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ]
+}
